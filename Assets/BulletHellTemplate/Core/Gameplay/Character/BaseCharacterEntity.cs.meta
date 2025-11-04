@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: bce2f1e325cae1f4f91ba428d6c69210
+AssetOrigin:
+  serializedVersion: 1
+  productId: 293814
+  packageName: BulletHell Elemental Template
+  packageVersion: 1.3.0
+  assetPath: Assets/BulletHellTemplate/Core/Gameplay/Character/BaseCharacterEntity.cs
+  uploadId: 777582

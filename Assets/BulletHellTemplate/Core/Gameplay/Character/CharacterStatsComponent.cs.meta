@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: cc2f53ab6a4a70c429fbdbce95c6ebf8
+AssetOrigin:
+  serializedVersion: 1
+  productId: 293814
+  packageName: BulletHell Elemental Template
+  packageVersion: 1.3.0
+  assetPath: Assets/BulletHellTemplate/Core/Gameplay/Character/CharacterStatsComponent.cs
+  uploadId: 777582

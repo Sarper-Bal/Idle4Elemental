@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 1c8c674a1cd47eb418bdcab1fca557b5
+AssetOrigin:
+  serializedVersion: 1
+  productId: 293814
+  packageName: BulletHell Elemental Template
+  packageVersion: 1.3.0
+  assetPath: Assets/BulletHellTemplate/Core/DataHandler/Sync/WebsocketSync/Models/WebsocketInitDataSerializable.cs
+  uploadId: 777582

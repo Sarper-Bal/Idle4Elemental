@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 32512d151b63e224c8f6c48db5532034
+AssetOrigin:
+  serializedVersion: 1
+  productId: 293814
+  packageName: BulletHell Elemental Template
+  packageVersion: 1.3.0
+  assetPath: Assets/BulletHellTemplate/Core/DataHandler/Sync/FirebaseSync/FirebaseRankingHandler.cs
+  uploadId: 777582

@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 60f5fac3ff0b1ce479aa61e2b1e93135
+AssetOrigin:
+  serializedVersion: 1
+  productId: 293814
+  packageName: BulletHell Elemental Template
+  packageVersion: 1.3.0
+  assetPath: Assets/BulletHellTemplate/Core/LocalSave/PlayerPrefsDebugger.cs
+  uploadId: 777582

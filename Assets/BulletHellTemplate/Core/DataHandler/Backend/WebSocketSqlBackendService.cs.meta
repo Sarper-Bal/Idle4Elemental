@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 3ed7900350e9ac94d83770082d1f99ff
+AssetOrigin:
+  serializedVersion: 1
+  productId: 293814
+  packageName: BulletHell Elemental Template
+  packageVersion: 1.3.0
+  assetPath: Assets/BulletHellTemplate/Core/DataHandler/Backend/WebSocketSqlBackendService.cs
+  uploadId: 777582

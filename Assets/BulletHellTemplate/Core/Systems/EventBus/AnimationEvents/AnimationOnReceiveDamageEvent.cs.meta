@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 208bda5cc208c6e4485dbfd37e45e6f8
+AssetOrigin:
+  serializedVersion: 1
+  productId: 293814
+  packageName: BulletHell Elemental Template
+  packageVersion: 1.3.0
+  assetPath: Assets/BulletHellTemplate/Core/Systems/EventBus/AnimationEvents/AnimationOnReceiveDamageEvent.cs
+  uploadId: 777582

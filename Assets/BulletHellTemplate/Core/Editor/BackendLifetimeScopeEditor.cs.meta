@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: e71237e585aa28f46b73e34b142d28f7
+AssetOrigin:
+  serializedVersion: 1
+  productId: 293814
+  packageName: BulletHell Elemental Template
+  packageVersion: 1.3.0
+  assetPath: Assets/BulletHellTemplate/Core/Editor/BackendLifetimeScopeEditor.cs
+  uploadId: 777582

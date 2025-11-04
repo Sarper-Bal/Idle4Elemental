@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: dbaa2ea0c9aff944fafc8726c109cb22
+AssetOrigin:
+  serializedVersion: 1
+  productId: 293814
+  packageName: BulletHell Elemental Template
+  packageVersion: 1.3.0
+  assetPath: Assets/BulletHellTemplate/Core/DataHandler/Backend/OfflineBackendService.cs
+  uploadId: 777582

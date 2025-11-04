@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: c3251707026fbe047a93f58669d6ddda
+AssetOrigin:
+  serializedVersion: 1
+  productId: 293814
+  packageName: BulletHell Elemental Template
+  packageVersion: 1.3.0
+  assetPath: Assets/BulletHellTemplate/Core/DataHandler/Local/PlayerSave.Character.cs
+  uploadId: 777582

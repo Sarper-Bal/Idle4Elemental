@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: d5cc76be4d380574bbe88617e2394578
+AssetOrigin:
+  serializedVersion: 1
+  productId: 293814
+  packageName: BulletHell Elemental Template
+  packageVersion: 1.3.0
+  assetPath: Assets/BulletHellTemplate/Core/DataHandler/Sync/FirebaseSync/FirebaseExpHandler.cs
+  uploadId: 777582
