@@ -103,6 +103,15 @@ namespace BulletHellTemplate
             {
                 if (!string.IsNullOrEmpty(result.Reason))
                     Debug.Log($"EndGame Result: {result.Reason}");
+
+                // Grant Soul Crystals based on performance (e.g., 1 crystal per 10 monsters killed)
+                int soulCrystalsEarned = monstersKilled / 10;
+                if (soulCrystalsEarned > 0)
+                {
+                    int currentCrystals = PlayerSave.GetCurrency("SOUL_CRYSTAL");
+                    PlayerSave.SetCurrency("SOUL_CRYSTAL", currentCrystals + soulCrystalsEarned);
+                    Debug.Log($"Player earned {soulCrystalsEarned} Soul Crystals.");
+                }
             }
             else
             {

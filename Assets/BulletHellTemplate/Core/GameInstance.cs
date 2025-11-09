@@ -44,6 +44,9 @@ namespace BulletHellTemplate
         [Tooltip("Array of battle pass items.")]
         public BattlePassItem[] battlePassData;
 
+        [Tooltip("List of all talents available in the talent tree.")]
+        public List<TalentData> allTalents;
+
         [Tooltip("Rewards for new players, typically one per day.")]
         public RewardItem[] newPlayerRewardItems;
 
@@ -160,11 +163,53 @@ namespace BulletHellTemplate
                 Singleton = this;
                 DontDestroyOnLoad(gameObject);
                 isInitialized = true;
+#if UNITY_EDITOR
+                CreateTestTalents(); // Add test talents for debugging
+#endif
             }
             else
             {
                 Destroy(gameObject);
             }
+        }
+
+        /// <summary>
+        /// Creates and adds mock TalentData objects to the allTalents list for testing purposes.
+        /// This method should only run in the Unity Editor.
+        /// </summary>
+        private void CreateTestTalents()
+        {
+            if (allTalents == null)
+            {
+                allTalents = new List<TalentData>();
+            }
+
+            // Only add if the list is empty to avoid duplication on script reloads
+            if (allTalents.Count > 0) return;
+
+            // --- Talent 1: +20 Flat HP ---
+            TalentData hpTalent = ScriptableObject.CreateInstance<TalentData>();
+            hpTalent.talentId = "HP_UP_1";
+            hpTalent.talentName = "Sağlam Yürek I";
+            hpTalent.talentDescription = "Maksimum canı 20 artırır.";
+            hpTalent.cost = 10;
+            hpTalent.statToModify = StatType.HP;
+            hpTalent.modificationType = TalentModificationType.Flat;
+            hpTalent.modificationValue = 20f;
+            allTalents.Add(hpTalent);
+
+            // --- Talent 2: +5% Percent Damage ---
+            TalentData damageTalent = ScriptableObject.CreateInstance<TalentData>();
+            damageTalent.talentId = "DMG_PER_1";
+            damageTalent.talentName = "Keskin Bıçak I";
+            damageTalent.talentDescription = "Temel hasarı %5 artırır.";
+            damageTalent.cost = 15;
+            damageTalent.statToModify = StatType.Damage;
+            damageTalent.modificationType = TalentModificationType.Percent;
+            damageTalent.modificationValue = 0.05f;
+            allTalents.Add(damageTalent);
+
+            Debug.Log("Created and added 2 test talents to GameInstance.");
         }
 
         /// <summary>
