@@ -24,6 +24,7 @@ namespace BulletHellTemplate
         private const string BattlePassSeasonDurationKey = "BATTLEPASS_DURATION_DAYS";
         private const string BattlePassSeasonEndedKey = "BATTLEPASS_SEASON_ENDED";
         private const string BattlePassPremiumKey = "BATTLEPASS_PREMIUM";
+        private const string UnlockedTalentsKey = "UNLOCKED_TALENTS";
  
         /*──────────────────────────── Score / Rank ──────────────────────────*/
 
@@ -272,5 +273,17 @@ namespace BulletHellTemplate
 
         public static int GetCurrency(string coinId) =>
             SecurePrefs.GetDecryptedInt(coinId , 0);
+
+        /*────────────────────────── Unlocked Talents ──────────────────────*/
+
+        public static void SetUnlockedTalents(List<string> ids)
+            => SecurePrefs.SetEncryptedString(UnlockedTalentsKey, string.Join(",", ids));
+
+        public static List<string> GetUnlockedTalents()
+        {
+            var csv = SecurePrefs.GetDecryptedString(UnlockedTalentsKey, "");
+            if (string.IsNullOrEmpty(csv)) return new List<string>();
+            return new List<string>(csv.Split(','));
+        }
     }
 }

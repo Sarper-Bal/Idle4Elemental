@@ -357,6 +357,67 @@ namespace BulletHellTemplate
 
             ApplyStatUpgrades();
             ApplyEquippedItemsStats();
+            ApplyTalentTreeBonuses();
+        }
+
+        /// <summary>
+        /// Applies bonuses from all unlocked talents in the talent tree.
+        /// </summary>
+        private void ApplyTalentTreeBonuses()
+        {
+            List<string> unlockedTalentIds = PlayerSave.GetUnlockedTalents();
+            if (unlockedTalentIds == null || unlockedTalentIds.Count == 0) return;
+
+            // This assumes you have a way to get all talent data, e.g., from GameInstance
+            var allTalents = GameInstance.Singleton.allTalents;
+            if (allTalents == null)
+            {
+                Debug.LogError("allTalents not set in GameInstance!");
+                return;
+            }
+
+            foreach (string talentId in unlockedTalentIds)
+            {
+                TalentData talent = allTalents.Find(t => t.talentId == talentId);
+                if (talent != null)
+                {
+                    float value = talent.modificationValue;
+                    if (talent.modificationType == TalentModificationType.Percent)
+                    {
+                        // Calculate percentage based on the base stat from CharacterData
+                        value = GetBaseStatValue(talent.statToModify) * talent.modificationValue;
+                    }
+
+                    AddToStat(talent.statToModify, value);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Gets the pristine base stat value from the CharacterData ScriptableObject.
+        /// </summary>
+        private float GetBaseStatValue(StatType statType)
+        {
+            if (characterData == null || characterData.baseStats == null) return 0f;
+
+            switch (statType)
+            {
+                case StatType.HP: return characterData.baseStats.baseHP;
+                case StatType.HPRegen: return characterData.baseStats.baseHPRegen;
+                case StatType.HPLeech: return characterData.baseStats.baseHPLeech;
+                case StatType.MP: return characterData.baseStats.baseMP;
+                case StatType.MPRegen: return characterData.baseStats.baseMPRegen;
+                case StatType.Damage: return characterData.baseStats.baseDamage;
+                case StatType.AttackSpeed: return characterData.baseStats.baseAttackSpeed;
+                case StatType.CooldownReduction: return characterData.baseStats.baseCooldownReduction;
+                case StatType.CriticalRate: return characterData.baseStats.baseCriticalRate;
+                case StatType.CriticalDamageMultiplier: return characterData.baseStats.baseCriticalDamageMultiplier;
+                case StatType.Defense: return characterData.baseStats.baseDefense;
+                case StatType.Shield: return characterData.baseStats.baseShield;
+                case StatType.MoveSpeed: return characterData.baseStats.baseMoveSpeed;
+                case StatType.CollectRange: return characterData.baseStats.baseCollectRange;
+                default: return 0f;
+            }
         }
 
         /// <summary>
